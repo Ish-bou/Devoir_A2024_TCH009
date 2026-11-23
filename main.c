@@ -16,6 +16,7 @@
 */
 
 #define _CRT_SECURE_NO_WARNINGS
+#define TEST 0
 
 // Librairies standard
 #include <stdio.h>
@@ -112,6 +113,25 @@ void analyser(double tab_latitudes[], double tab_longitudes[], double tab_altitu
 void calculer(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille);
 
 // Programme principal
+
+
+#if TEST == 1
+int main(void) {
+	test_convertir_en_radian();
+	test_distance_entre_2_points();
+	test_afficher_afficher_tableau();
+	test_lire_donnees_gps();
+	test_distance_totale();
+	test_ascension();
+	test_pente_maximale();
+	test_minimum_tableau();
+	test_maximum_tableau();
+
+	printf("\nTous les tests automatiques ont reussi.\n");
+}
+#endif
+
+#if TEST == 0
 int main(void)
 {
 	double latitudes[NB_MAX_POINT];
@@ -163,9 +183,10 @@ int main(void)
 		}
 	} while (choix != QUITTER);
 
+
 	return EXIT_SUCCESS;
 }
-
+#endif
 void afficher(double tab_latitudes[], double tab_longitudes[],
 			  double tab_altitudes[], int taille)
 {
