@@ -11,6 +11,8 @@ Ce module regroupe les fonctions de test du devoir
 
 // prototypes
 
+void test_lire_donnees_gps(void);
+
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_convertir_en_radian
     Auteur:
@@ -21,7 +23,7 @@ Ce module regroupe les fonctions de test du devoir
     Valeur de retour:
         Aucune.
 */
-void test_convertir_en_radian();
+void test_convertir_en_radian(void);
 
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_distance_entre_2_points
@@ -33,7 +35,7 @@ void test_convertir_en_radian();
     Valeur de retour:
         Aucune.
 */
-void test_distance_entre_2_points();
+void test_distance_entre_2_points(void);
 
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_afficher_afficher_tableau
@@ -45,7 +47,7 @@ void test_distance_entre_2_points();
     Valeur de retour:
         Aucune.
 */
-void test_afficher_afficher_tableau();
+void test_afficher_afficher_tableau(void);
 
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_distance_totale
@@ -57,7 +59,7 @@ void test_afficher_afficher_tableau();
     Valeur de retour:
         Aucune.
 */
-void test_distance_totale();
+void test_distance_totale(void);
 
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_ascension
@@ -69,7 +71,7 @@ void test_distance_totale();
     Valeur de retour:
         Aucune.
 */
-void test_ascension();
+void test_ascension(void);
 
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_pente_maximale
@@ -81,7 +83,7 @@ void test_ascension();
     Valeur de retour:
         Aucune.
 */
-void test_pente_maximale();
+void test_pente_maximale(void);
 
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_minimum_tableau
@@ -93,7 +95,7 @@ void test_pente_maximale();
     Valeur de retour:
         Aucune.
 */
-void test_minimum_tableau();
+void test_minimum_tableau(void);
 
 /* ---------------------------------------------------------------------------------------------------------------------
     Fonction: test_maximum_tableau
@@ -105,6 +107,6 @@ void test_minimum_tableau();
     Valeur de retour:
         Aucune.
 */
-void test_maximum_tableau();
+void test_maximum_tableau(void);
 
 #endif //TEST_H
