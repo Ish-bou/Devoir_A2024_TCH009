@@ -120,8 +120,23 @@ int main(void)
 	int nb_points=0;
 	int choix;
 
+#ifndef NDEBUG
+	test_convertir_en_radian();
+	test_distance_entre_2_points();
+	test_afficher_afficher_tableau();
+	test_lire_donnees_gps();
+	test_distance_totale();
+	test_ascension();
+	test_pente_maximale();
+	test_minimum_tableau();
+	test_maximum_tableau();
+
+	printf("\nTous les tests automatiques ont reussi.\n");
+#endif
+
 	do {
 		choix = afficher_menu();
+
 
 		switch (choix) {
 			case CHARGER:
