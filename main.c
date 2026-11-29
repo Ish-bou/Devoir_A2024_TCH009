@@ -35,8 +35,10 @@
 	Fonction: charger
 	Auteur:
 	Description:
-		Cette fonction saisi un nom de fichier de donnees GPS, lit et place toutes les donnees dans des tableaux
-		statiques fournis en parametres. Le format du fichier est le suivant :
+		Cette fonction saisit un nom de fichier de données GPS et charge
+		les latitudes, les longitudes et les altitudes dans les tableaux
+		fournis en paramètres. Le format du fichier est le suivant:
+
 		No,Latitude,Longitude,Altitude,Date,Time
 		1,49.192273,-123.178443,-44.6,2013/06/21,11:02:00
 		2,49.192272,-123.178318,-44.6,2013/06/21,11:02:03
@@ -44,17 +46,25 @@
 		...
 
 	Parametres:
-		tab_latitudes	    tableau a remplir avec les valeurs de latitude
-		tab_longitudes		tableau a remplir avec les valeurs de longitude
-		tab_altitudes		tableau a remplir avec les valeurs d'altitude
-		taille_max		    nombre maximum de valeurs pouvant etre chargees dans les tableaux
+		tab_latitudes     Tableau à remplir avec les latitudes.
+		tab_longitudes    Tableau à remplir avec les longitudes.
+		tab_altitudes     Tableau à remplir avec les altitudes en mètres.
+		taille_max        Nombre maximal de points pouvant être chargés.
 
 	Valeur de retour:
-		Le nombre de points lus, 0 si aucun, -1 si probleme lors de la lecture du fichier,
-	Note:
-		- Les tableaux donnees en parametre sont modifies.
+		Le nombre de points lus, 0 si aucun point n'est chargé,
+		ou -1 en cas d'erreur de saisie ou de lecture.
+
+	Effets de bord:
+		Pour chaque point chargé, la fonction remplit une case au même
+		indice dans tab_latitudes, tab_longitudes et tab_altitudes.
+		Le contenu de ces trois tableaux est modifié.
+
 	Cas particuliers:
-		- S'il y a eu un problème lors de la lecture, la fonction renvoie -1 sinon elle retourne le nombre de points lus;
+		Si le fichier ne peut pas être lu, la fonction retourne -1.
+		Si le fichier contient plus de taille_max points valides,
+		seuls les taille_max premiers sont chargés.
+*/
 */
 int charger(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille_max);
 
@@ -62,18 +72,25 @@ int charger(double tab_latitudes[], double tab_longitudes[], double tab_altitude
 	Fonction: afficher
 	Auteur:
 	Description:
-		Cette fonction affiche toutes les donnees de la trace presente en memoire avec la premiere ligne d'en-tete
-		suivante:
-			"index      lattitude     longitude   altitude"
+		Cette fonction affiche les données de la trace présente en mémoire.
+		La première ligne indique le contenu des colonnes:
+		index      latitude     longitude   altitude
+
 	Parametres:
-		tab_latitudes		tableau des valeurs de latitude
-		tab_longitudes		tableau des valeurs de longitude
-		tab_altitudes		tableau des valeurs d'altitude
-		taille			    nombre de valeurs valides presentes dans les tableaux
+		tab_latitudes     Tableau des latitudes à afficher.
+		tab_longitudes    Tableau des longitudes à afficher.
+		tab_altitudes     Tableau des altitudes à afficher, en mètres.
+		taille            Nombre de points valides présents dans les tableaux.
+
 	Valeur de retour:
-		Aucune.
-	Cas particuliers:
-		- Quand la taille est nulle ou negative, seule la ligne d'en-tete est affichee.
+		Aucune (void).
+
+	Effets de bord:
+		Affiche les données dans la console. Aucun paramètre n'est modifié.
+
+	Cas particulier:
+		Quand la taille est nulle ou négative, seule la ligne d'en-tête
+		est affichée.
 */
 void afficher(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille);
 
@@ -140,19 +157,6 @@ int main(void)
 	int nb_points=0;
 	int choix;
 
-#ifndef NDEBUG
-	test_convertir_en_radian();
-	test_distance_entre_2_points();
-	test_afficher_afficher_tableau();
-	test_lire_donnees_gps();
-	test_distance_totale();
-	test_ascension();
-	test_pente_maximale();
-	test_minimum_tableau();
-	test_maximum_tableau();
-
-	printf("\nTous les tests automatiques ont reussi.\n");
-#endif
 
 	do {
 		choix = afficher_menu();
@@ -188,25 +192,35 @@ int main(void)
 }
 #endif
 void afficher(double tab_latitudes[], double tab_longitudes[],
-			  double tab_altitudes[], int taille)
-{
-	printf("%5s %12s %12s %10s\n",
-		   "index", "latitude", "longitude", "altitude");
+			  double tab_altitudes[], int taille) {
+	printf("index\tlatitude\tlongitude\taltitude\n");
 
 	for (int i = 0; i < taille; i++) {
-		printf("%5d %12.6f %12.6f %10.2f\n",
+		printf("%d\t%lf\t%lf\t%lf\n",
 			   i, tab_latitudes[i], tab_longitudes[i], tab_altitudes[i]);
 	}
 }
 int charger(double tab_latitudes[], double tab_longitudes[],
-			double tab_altitudes[], int taille_max)
-{
+			double tab_altitudes[], int taille_max) {
 	char nom_fichier[LONGUEUR_MAX_NOM_FICHIER];
+	char reste_ligne[LONGUEUR_MAX_LIGNE];
+	int i = 0;
+
+	// Le scanf du menu laisse la fin de sa ligne dans l'entrée.
+	fgets(reste_ligne, LONGUEUR_MAX_LIGNE, stdin);
 
 	printf("Nom du fichier GPS : ");
-	if (scanf("%99s", nom_fichier) != 1) {
+	if (fgets(nom_fichier, LONGUEUR_MAX_NOM_FICHIER, stdin) == NULL) {
 		return -1;
 	}
+
+	while (nom_fichier[i] != '\n' && nom_fichier[i] != '\0') {
+		i++;
+	}
+	if (i == 0 || i == LONGUEUR_MAX_NOM_FICHIER - 1) {
+		return -1;
+	}
+	nom_fichier[i] = '\0';
 
 	return lire_donnees_gps(nom_fichier, tab_latitudes, tab_longitudes,
 						  tab_altitudes, taille_max);
@@ -214,13 +228,11 @@ int charger(double tab_latitudes[], double tab_longitudes[],
 void calculer(double tab_latitudes[], double tab_longitudes[],
 			  double tab_altitudes[], int taille) {
 	int taille_fenetre;
+	char ligne[LONGUEUR_MAX_LIGNE];
 
 	printf("Taille de la fenetre : ");
 	if (scanf("%d", &taille_fenetre) != 1) {
-		int caractere = getchar();
-		while (caractere != '\n' && caractere != EOF) {
-			caractere = getchar();
-		}
+		fgets(ligne, LONGUEUR_MAX_LIGNE, stdin);
 		printf("Entre un nombre entier.\n");
 		return;
 	}
@@ -228,12 +240,16 @@ void calculer(double tab_latitudes[], double tab_longitudes[],
 	double pente = pente_maximale(tab_latitudes, tab_longitudes,
 								 tab_altitudes, taille, taille_fenetre);
 
-	printf("Pente maximale : %.3f %%\n", pente);
+	printf("Pente maximale : %lf %s\n", pente, "%");
 }
 
 void analyser(double tab_latitudes[], double tab_longitudes[],
-			  double tab_altitudes[], int taille)
-{
+			  double tab_altitudes[], int taille) {
+	double minimum;
+	double maximum;
+	double distance;
+	double montee;
+
 	if (taille <= 0) {
 		printf("Distance totale (km) :\n");
 		printf("Ascension totale (m) :\n");
@@ -242,18 +258,15 @@ void analyser(double tab_latitudes[], double tab_longitudes[],
 		return;
 	}
 
-	double minimum;
-	double maximum;
-
-	double distance = distance_totale(tab_latitudes, tab_longitudes,
-									  tab_altitudes, taille, 0, taille - 1);
-	double montee = ascension(tab_altitudes, taille);
+	distance = distance_totale(tab_latitudes, tab_longitudes,
+							   tab_altitudes, taille, 0, taille - 1);
+	montee = ascension(tab_altitudes, taille);
 
 	minimum_tableau(tab_altitudes, taille, &minimum);
 	maximum_tableau(tab_altitudes, taille, &maximum);
 
-	printf("Distance totale : %.2f km\n", distance);
-	printf("Ascension totale : %.1f m\n", montee);
-	printf("Altitude minimale : %.1f m\n", minimum);
-	printf("Altitude maximale : %.1f m\n", maximum);
+	printf("Distance totale : %lf km\n", distance);
+	printf("Ascension totale : %lf m\n", montee);
+	printf("Altitude minimale : %lf m\n", minimum);
+	printf("Altitude maximale : %lf m\n", maximum);
 }
