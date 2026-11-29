@@ -117,15 +117,27 @@ void analyser(double tab_latitudes[], double tab_longitudes[], double tab_altitu
 	Fonction: calculer
 	Auteur:
 	Description:
-		Cette fonction lit la taille de la fenetre pour calculer la pente maximale de la trace et affiche le resultat.
+		Cette fonction demande la taille de la fenêtre de calcul et affiche
+		la pente maximale de la trace en pourcentage. La taille de la fenêtre
+		correspond au nombre de segments pris de chaque côté du point central.
 
 	Parametres:
-		tab_latitudes		tableau des valeurs de latitude
-		tab_longitudes		tableau des valeurs de longitude
-		tab_altitudes		tableau des valeurs d'altitude
-		taille			    nombre de valeurs presentes dans les tableaux
+		tab_latitudes     Latitudes utilisées pour calculer les distances.
+		tab_longitudes    Longitudes utilisées pour calculer les distances.
+		tab_altitudes     Altitudes utilisées pour calculer les distances
+						  et les différences de hauteur.
+		taille            Nombre de points valides de la trace.
+
 	Valeur de retour:
-		aucune
+		Aucune (void).
+
+	Effets de bord:
+		Lit la taille de la fenêtre au clavier et écrit dans la console.
+		Aucun paramètre n'est modifié.
+
+	Cas particulier:
+		Si la lecture de l'entier échoue, la fonction affiche un message
+		et revient au menu.
 */
 void calculer(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille);
 
@@ -133,6 +145,22 @@ void calculer(double tab_latitudes[], double tab_longitudes[], double tab_altitu
 
 
 #if TEST == 1
+/* ---------------------------------------------------------------------------------------------------------------------
+	Fonction: main
+	Description:
+		Exécute les fonctions de test et affiche un message lorsque
+		tous les tests se terminent normalement.
+
+	Parametres:
+		Aucun.
+
+	Valeur de retour:
+		0 si l'exécution atteint la fin de la fonction.
+
+	Effets de bord:
+		Les tests lisent des fichiers GPS et écrivent dans la console.
+		Aucun paramètre à modifier.
+*/
 int main(void) {
 	test_convertir_en_radian();
 	test_distance_entre_2_points();
@@ -149,6 +177,24 @@ int main(void) {
 #endif
 
 #if TEST == 0
+
+/* ---------------------------------------------------------------------------------------------------------------------
+	Fonction: main
+	Description:
+		Affiche le menu et exécute l'action choisie par l'utilisateur.
+		Conserve les points chargés dans trois tableaux et répète le menu
+		jusqu'à ce que l'utilisateur choisisse Quitter.
+
+	Parametres:
+		Aucun.
+
+	Valeur de retour:
+		EXIT_SUCCESS lorsque l'utilisateur quitte le programme.
+
+	Effets de bord:
+		Lit les choix au clavier et affiche le menu et les résultats
+		dans la console. Aucun paramètre à modifier.
+*/
 int main(void)
 {
 	double latitudes[NB_MAX_POINT];
