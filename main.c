@@ -1,6 +1,10 @@
 /*  Programme d'analyse (simple) de trace GPS.
 	Auteur: David Marche
-	Date : Septembre 2013
+	Auteurs de l'équipe:
+		- Bouteldja, Ishak
+		- Maleki, Parsa
+		- Tremblay, Thomas
+	Date : Novembre 2026
 
 	Ce programme permet de lire un fichier de trace GPS et de realiser les calculs d’analyse suivants sur les données
 	récupérées:
@@ -33,12 +37,10 @@
 
 /* ---------------------------------------------------------------------------------------------------------------------
 	Fonction: charger
-	Auteur:
+	Auteur: Bouteldja Ishak
 	Description:
-		Cette fonction saisit un nom de fichier de données GPS et charge
-		les latitudes, les longitudes et les altitudes dans les tableaux
-		fournis en paramètres. Le format du fichier est le suivant:
-
+		Cette fonction saisi un nom de fichier de donnees GPS, lit et place toutes les donnees dans des tableaux
+		statiques fournis en parametres. Le format du fichier est le suivant :
 		No,Latitude,Longitude,Altitude,Date,Time
 		1,49.192273,-123.178443,-44.6,2013/06/21,11:02:00
 		2,49.192272,-123.178318,-44.6,2013/06/21,11:02:03
@@ -46,57 +48,47 @@
 		...
 
 	Parametres:
-		tab_latitudes     Tableau à remplir avec les latitudes.
-		tab_longitudes    Tableau à remplir avec les longitudes.
-		tab_altitudes     Tableau à remplir avec les altitudes en mètres.
-		taille_max        Nombre maximal de points pouvant être chargés.
+		tab_latitudes	    tableau a remplir avec les valeurs de latitude
+		tab_longitudes		tableau a remplir avec les valeurs de longitude
+		tab_altitudes		tableau a remplir avec les valeurs d'altitude
+		taille_max		    nombre maximum de valeurs pouvant etre chargees dans les tableaux
 
 	Valeur de retour:
-		Le nombre de points lus, 0 si aucun point n'est chargé,
-		ou -1 en cas d'erreur de saisie ou de lecture.
-
+		Le nombre de points lus, 0 si aucun, -1 si probleme lors de la lecture du fichier,
 	Effets de bord:
-		Pour chaque point chargé, la fonction remplit une case au même
-		indice dans tab_latitudes, tab_longitudes et tab_altitudes.
-		Le contenu de ces trois tableaux est modifié.
-
+		Pour chaque point chargé, remplit une case au même indice dans
+		tab_latitudes, tab_longitudes et tab_altitudes.
+	Note:
+		- Les tableaux donnees en parametre sont modifies.
 	Cas particuliers:
-		Si le fichier ne peut pas être lu, la fonction retourne -1.
-		Si le fichier contient plus de taille_max points valides,
-		seuls les taille_max premiers sont chargés.
-*/
+		- S'il y a eu un problème lors de la lecture, la fonction renvoie -1 sinon elle retourne le nombre de points lus;
 */
 int charger(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille_max);
 
 /* ---------------------------------------------------------------------------------------------------------------------
 	Fonction: afficher
-	Auteur:
+	Auteur: Bouteldja Ishak
 	Description:
-		Cette fonction affiche les données de la trace présente en mémoire.
-		La première ligne indique le contenu des colonnes:
-		index      latitude     longitude   altitude
-
+		Cette fonction affiche toutes les donnees de la trace presente en memoire avec la premiere ligne d'en-tete
+		suivante:
+			"index      lattitude     longitude   altitude"
 	Parametres:
-		tab_latitudes     Tableau des latitudes à afficher.
-		tab_longitudes    Tableau des longitudes à afficher.
-		tab_altitudes     Tableau des altitudes à afficher, en mètres.
-		taille            Nombre de points valides présents dans les tableaux.
-
+		tab_latitudes		tableau des valeurs de latitude
+		tab_longitudes		tableau des valeurs de longitude
+		tab_altitudes		tableau des valeurs d'altitude
+		taille			    nombre de valeurs valides presentes dans les tableaux
 	Valeur de retour:
-		Aucune (void).
-
+		Aucune.
 	Effets de bord:
 		Affiche les données dans la console. Aucun paramètre n'est modifié.
-
-	Cas particulier:
-		Quand la taille est nulle ou négative, seule la ligne d'en-tête
-		est affichée.
+	Cas particuliers:
+		- Quand la taille est nulle ou negative, seule la ligne d'en-tete est affichee.
 */
 void afficher(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille);
 
 /* ---------------------------------------------------------------------------------------------------------------------
 	Fonction: analyser
-	Auteur:
+	Auteur: Bouteldja Ishak
 	Description:
 		Cette fonction affiche l'analyse de la trace. Elle affiche la distance totale parcourue, l'ascension effectuee,
 		l'altidude maximale et minimale.
@@ -107,6 +99,8 @@ void afficher(double tab_latitudes[], double tab_longitudes[], double tab_altitu
 		taille			    nombre de valeurs presentes dans les tableaux
 	Valeur de retour:
 		Aucune.
+	Effets de bord:
+		Affiche les résultats dans la console. Aucun paramètre n'est modifié.
 	Cas particulier:
 		Si la valeur de la taille est nulle ou negative, les valeurs affichees seront vides.
 
@@ -115,29 +109,20 @@ void analyser(double tab_latitudes[], double tab_longitudes[], double tab_altitu
 
 /* ---------------------------------------------------------------------------------------------------------------------
 	Fonction: calculer
-	Auteur:
+	Auteur: Bouteldja Ishak
 	Description:
-		Cette fonction demande la taille de la fenêtre de calcul et affiche
-		la pente maximale de la trace en pourcentage. La taille de la fenêtre
-		correspond au nombre de segments pris de chaque côté du point central.
+		Cette fonction lit la taille de la fenetre pour calculer la pente maximale de la trace et affiche le resultat.
 
 	Parametres:
-		tab_latitudes     Latitudes utilisées pour calculer les distances.
-		tab_longitudes    Longitudes utilisées pour calculer les distances.
-		tab_altitudes     Altitudes utilisées pour calculer les distances
-						  et les différences de hauteur.
-		taille            Nombre de points valides de la trace.
-
+		tab_latitudes		tableau des valeurs de latitude
+		tab_longitudes		tableau des valeurs de longitude
+		tab_altitudes		tableau des valeurs d'altitude
+		taille			    nombre de valeurs presentes dans les tableaux
 	Valeur de retour:
-		Aucune (void).
-
+		aucune
 	Effets de bord:
-		Lit la taille de la fenêtre au clavier et écrit dans la console.
+		Lit la taille de la fenêtre au clavier et affiche le résultat.
 		Aucun paramètre n'est modifié.
-
-	Cas particulier:
-		Si la lecture de l'entier échoue, la fonction affiche un message
-		et revient au menu.
 */
 void calculer(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille);
 
@@ -147,6 +132,7 @@ void calculer(double tab_latitudes[], double tab_longitudes[], double tab_altitu
 #if TEST == 1
 /* ---------------------------------------------------------------------------------------------------------------------
 	Fonction: main
+	Auteur: Maleki Parsa
 	Description:
 		Exécute les fonctions de test et affiche un message lorsque
 		tous les tests se terminent normalement.
@@ -180,6 +166,7 @@ int main(void) {
 
 /* ---------------------------------------------------------------------------------------------------------------------
 	Fonction: main
+	Auteur: Bouteldja Ishak
 	Description:
 		Affiche le menu et exécute l'action choisie par l'utilisateur.
 		Conserve les points chargés dans trois tableaux et répète le menu
