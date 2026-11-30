@@ -223,69 +223,70 @@ int main(void)
 	return EXIT_SUCCESS;
 }
 #endif
-void afficher(double tab_latitudes[], double tab_longitudes[],
-			  double tab_altitudes[], int taille) {
-	printf("| %5s | %10s | %11s | %12s |\n",
-		   "index", "latitude", "longitude", "altitude");
-	for (int i = 0; i < taille; i++) {
-		printf("| %5d | %10.6f | %11.6f | %12.6f |\n",
-			   i, tab_latitudes[i], tab_longitudes[i], tab_altitudes[i]);
-	}
-}
 int charger(double tab_latitudes[], double tab_longitudes[],
-			double tab_altitudes[], int taille_max) {
-	char nom_fichier[LONGUEUR_MAX_NOM_FICHIER];
+            double tab_altitudes[], int taille_max) {
+    char nom_fichier[LONGUEUR_MAX_NOM_FICHIER];
 
-	printf("Nom du fichier GPS : ");
-	if (scanf("%99s", nom_fichier) != 1) {
-		return -1;
-	}
+    printf("Nom du fichier GPS : ");
+    if (scanf("%99s", nom_fichier) != 1) {
+        return -1;
+    }
 
-	return lire_donnees_gps(nom_fichier, tab_latitudes, tab_longitudes,
-							tab_altitudes, taille_max);
+    return lire_donnees_gps(nom_fichier, tab_latitudes, tab_longitudes,
+                           tab_altitudes, taille_max);
 }
-void calculer(double tab_latitudes[], double tab_longitudes[],
-			  double tab_altitudes[], int taille) {
-	int taille_fenetre;
-	char ligne[LONGUEUR_MAX_LIGNE];
 
-	printf("Taille de la fenetre : ");
-	if (scanf("%d", &taille_fenetre) != 1) {
-		fgets(ligne, LONGUEUR_MAX_LIGNE, stdin);
-		printf("Entre un nombre entier.\n");
-		return;
-	}
+void afficher(double tab_latitudes[], double tab_longitudes[],
+              double tab_altitudes[], int taille) {
+    printf("| %5s | %10s | %11s | %12s |\n",
+           "index", "latitude", "longitude", "altitude");
 
-	double pente = pente_maximale(tab_latitudes, tab_longitudes,
-								 tab_altitudes, taille, taille_fenetre);
-
-	printf("Pente maximale : %lf %s\n", pente, "%");
+    for (int i = 0; i < taille; i++) {
+        printf("| %5d | %10.6f | %11.6f | %12.6f |\n",
+               i, tab_latitudes[i], tab_longitudes[i], tab_altitudes[i]);
+    }
 }
 
 void analyser(double tab_latitudes[], double tab_longitudes[],
-			  double tab_altitudes[], int taille) {
-	double minimum;
-	double maximum;
-	double distance;
-	double montee;
+              double tab_altitudes[], int taille) {
+    double minimum;
+    double maximum;
+    double distance;
+    double montee;
 
-	if (taille <= 0) {
-		printf("Distance totale (km) :\n");
-		printf("Ascension totale (m) :\n");
-		printf("Altitude minimale (m) :\n");
-		printf("Altitude maximale (m) :\n");
-		return;
-	}
+    if (taille <= 0) {
+        printf("Distance totale (km) :\n");
+        printf("Ascension totale (m) :\n");
+        printf("Altitude minimale (m) :\n");
+        printf("Altitude maximale (m) :\n");
+        return;
+    }
 
-	distance = distance_totale(tab_latitudes, tab_longitudes,
-							   tab_altitudes, taille, 0, taille - 1);
-	montee = ascension(tab_altitudes, taille);
+    distance = distance_totale(tab_latitudes, tab_longitudes,
+                               tab_altitudes, taille, 0, taille - 1);
+    montee = ascension(tab_altitudes, taille);
 
-	minimum_tableau(tab_altitudes, taille, &minimum);
-	maximum_tableau(tab_altitudes, taille, &maximum);
+    minimum_tableau(tab_altitudes, taille, &minimum);
+    maximum_tableau(tab_altitudes, taille, &maximum);
 
-	printf("Distance totale : %lf km\n", distance);
-	printf("Ascension totale : %lf m\n", montee);
-	printf("Altitude minimale : %lf m\n", minimum);
-	printf("Altitude maximale : %lf m\n", maximum);
+    printf("Distance totale : %lf km\n", distance);
+    printf("Ascension totale : %lf m\n", montee);
+    printf("Altitude minimale : %lf m\n", minimum);
+    printf("Altitude maximale : %lf m\n", maximum);
+}
+
+void calculer(double tab_latitudes[], double tab_longitudes[],
+              double tab_altitudes[], int taille) {
+    int taille_fenetre;
+    double pente;
+
+    printf("Taille de la fenetre : ");
+
+    if (scanf("%d", &taille_fenetre) == 1) {
+        pente = pente_maximale(tab_latitudes, tab_longitudes,
+                               tab_altitudes, taille, taille_fenetre);
+        printf("Pente maximale : %lf %s\n", pente, "%");
+    } else {
+        printf("Entre un nombre entier.\n");
+    }
 }
