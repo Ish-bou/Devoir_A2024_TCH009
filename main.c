@@ -65,7 +65,6 @@
 		Si le fichier contient plus de taille_max points valides,
 		seuls les taille_max premiers sont chargés.
 */
-*/
 int charger(double tab_latitudes[], double tab_longitudes[], double tab_altitudes[], int taille_max);
 
 /* ---------------------------------------------------------------------------------------------------------------------
