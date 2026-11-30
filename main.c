@@ -33,7 +33,6 @@
 #include "test.h"
 #include "menu.h"
 #include "matrac_lib.h"
-#include "menu.h"
 
 /* ---------------------------------------------------------------------------------------------------------------------
 	Fonction: charger
@@ -226,10 +225,10 @@ int main(void)
 #endif
 void afficher(double tab_latitudes[], double tab_longitudes[],
 			  double tab_altitudes[], int taille) {
-	printf("index\tlatitude\tlongitude\taltitude\n");
-
+	printf("| %5s | %10s | %11s | %12s |\n",
+		   "index", "latitude", "longitude", "altitude");
 	for (int i = 0; i < taille; i++) {
-		printf("%d\t%lf\t%lf\t%lf\n",
+		printf("| %5d | %10.6f | %11.6f | %12.6f |\n",
 			   i, tab_latitudes[i], tab_longitudes[i], tab_altitudes[i]);
 	}
 }
