@@ -248,27 +248,14 @@ void afficher(double tab_latitudes[], double tab_longitudes[],
 int charger(double tab_latitudes[], double tab_longitudes[],
 			double tab_altitudes[], int taille_max) {
 	char nom_fichier[LONGUEUR_MAX_NOM_FICHIER];
-	char reste_ligne[LONGUEUR_MAX_LIGNE];
-	int i = 0;
-
-	// Le scanf du menu laisse la fin de sa ligne dans l'entrée.
-	fgets(reste_ligne, LONGUEUR_MAX_LIGNE, stdin);
 
 	printf("Nom du fichier GPS : ");
-	if (fgets(nom_fichier, LONGUEUR_MAX_NOM_FICHIER, stdin) == NULL) {
+	if (scanf("%99s", nom_fichier) != 1) {
 		return -1;
 	}
-
-	while (nom_fichier[i] != '\n' && nom_fichier[i] != '\0') {
-		i++;
-	}
-	if (i == 0 || i == LONGUEUR_MAX_NOM_FICHIER - 1) {
-		return -1;
-	}
-	nom_fichier[i] = '\0';
 
 	return lire_donnees_gps(nom_fichier, tab_latitudes, tab_longitudes,
-						  tab_altitudes, taille_max);
+							tab_altitudes, taille_max);
 }
 void calculer(double tab_latitudes[], double tab_longitudes[],
 			  double tab_altitudes[], int taille) {
