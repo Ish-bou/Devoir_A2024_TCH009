@@ -7,6 +7,8 @@
 #include <math.h> // valeur absolue de l'écart
 
 
+/* Vérifie trois angles connus : 0° donne 0 radian, 90° donne π/2 et 180° donne π.
+ La tolérance tient compte de l’arrondi.*/
 
 void test_convertir_en_radian(void) {
 
@@ -15,12 +17,19 @@ void test_convertir_en_radian(void) {
     assert(fabs(convertir_en_radian(90) - 1.57) < 0.005);
 }
 
+
+/* Fait varier la latitude, la longitude, l'altitude et les 3 trois.*/
+
+
 void test_distance_entre_2_points(void) {
     assert(fabs(distance_entre_2_points(45.37, 75.80, 45.38, 75.80, 100, 100) - 1.11) < 0.005);  // seule la latitude change
     assert(fabs(distance_entre_2_points(45.37, 75.80, 45.37, 75.81, 100, 100) - 0.78) < 0.005);  // seule la longitude change
     assert(fabs(distance_entre_2_points(45.37, 75.80, 45.37, 75.80, 100, 1000) - 0.90) < 0.005);  // 900 m de différence en altitude
     assert(fabs(distance_entre_2_points(45.37, 75.80, 45.38, 75.81, 100, 1000) - 1.63) < 0.005);  // la latitude, la longitude et l’altitude changent
 }
+
+/* Affiche les valeurs de 1 à 5, puis seulement les trois premières.
+ * Avec une taille de 0 ou de -1, aucune valeur ne doit apparaître. */
 
 void test_afficher_afficher_tableau(void) {
     double valeurs[] = {1, 2, 3, 4, 5};
@@ -35,6 +44,8 @@ void test_afficher_afficher_tableau(void) {
     puts("Fin du test visuel.");
 }
 
+/* Vérifie le nombre de points lus et le retour -1 si le fichier est absent.
+ * Avec une limite de 4 points, la cinquième case doit garder sa valeur témoin (-999). */
 
 void test_lire_donnees_gps(void) {
     double latitudes[NB_MAX_POINT];
@@ -66,6 +77,9 @@ void test_lire_donnees_gps(void) {
 }
 
 
+/* Vérifie la distance sur toute la trace (0,45 km), puis entre les points 3 et 6 (0,20 km).
+ * Des indices invalides ou identiques doivent donner 0. */
+
 void test_distance_totale(void) {
     double latitudes[NB_MAX_POINT];
     double longitudes[NB_MAX_POINT];
@@ -87,6 +101,7 @@ void test_distance_totale(void) {
     assert(fabs(distance_totale(latitudes, longitudes, altitudes, n, 100, 1000) - 36.35) < 0.005);
 }
 
+/* Additionne seulement les montées : dans test1.txt, 0,5 m + 1,5 m donnent 2,0 m d’ascension. */
 
 void test_ascension(void) {
     double latitudes[NB_MAX_POINT];
@@ -104,6 +119,8 @@ void test_ascension(void) {
     assert(fabs(ascension(altitudes, n) - 1368.8) < 0.05); // on additionne les montées de la grande trace, en mètres
 }
 
+/* Compare deux fenêtres : 1 segment de chaque côté donne 1,194 %, et 3 donnent 0,599 %.
+ * Une fenêtre invalide doit donner 0. */
 
 void test_pente_maximale(void) {
     double latitudes[NB_MAX_POINT];
@@ -123,6 +140,8 @@ void test_pente_maximale(void) {
     assert(fabs(pente_maximale(latitudes, longitudes, altitudes, n, 50) - 6.116) < 0.0005);
 }
 
+/* Vérifie que la fonction trouve l’altitude la plus basse (65 m dans test1.txt) et retourne 1.
+ * Pour une taille nulle ou négative, le résultat et le code de retour valent 0. */
 
 void test_minimum_tableau(void) {
     double latitudes[NB_MAX_POINT];
@@ -148,6 +167,8 @@ void test_minimum_tableau(void) {
     assert(fabs(valeur - 789.9) < 0.05);
 }
 
+/* Vérifie que la fonction trouve l’altitude la plus haute (67 m dans test1.txt) et retourne 1.
+ * Pour une taille nulle ou négative, le résultat et le code de retour valent 0. */
 
 void test_maximum_tableau(void) {
     double latitudes[NB_MAX_POINT];
